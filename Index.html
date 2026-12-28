@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAYZERO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101225;color:white;font-family:Arial,sans-serif;padding:28px 20px}
+main{max-width:500px;margin:50px auto}
+h1{font-size:42px;letter-spacing:4px;color:#a78bfa}
+p{color:#c5c6d8;line-height:1.6}
+input{width:100%;padding:16px;border:1px solid #555;background:#20233c;color:white;border-radius:12px;font-size:16px;margin:15px 0}
+button{width:100%;padding:16px;border:0;border-radius:12px;background:#8b5cf6;color:white;font-size:17px;font-weight:bold}
+.card{background:#20233c;padding:18px;border-radius:14px;margin:12px 0}
+label{display:flex;gap:12px;align-items:center}
+input[type=checkbox]{width:20px;margin:0}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<main>
+<h1>DAYZERO</h1>
+<p>Chaque jour, un petit pas vers tes objectifs.</p>
+<div id="home">
+<h2>Quel est ton objectif ?</h2>
+<input id="goal" placeholder="Ex : mieux m'organiser">
+<button onclick="start()">Commencer</button>
+</div>
+<div id="tasks" hidden>
+<h2 id="title"></h2>
+<p>Voici tes 3 défis du jour :</p>
+<div class="card"><label><input type="checkbox"> Noter 5 choses à faire <small>5 min</small></label></div>
+<div class="card"><label><input type="checkbox"> Choisir 2 priorités <small>5 min</small></label></div>
+<div class="card"><label><input type="checkbox"> Préparer demain <small>5 min</small></label></div>
+<p id="progress">0 défi terminé sur 3</p>
+<button onclick="reset()">Nouvel objectif</button>
+</div>
+</main>
+<script>
+function start(){
+let g=document.getElementById('goal').value.trim();
+if(!g){alert('Écris ton objectif !');return;}
+document.getElementById('home').hidden=true;
+document.getElementById('tasks').hidden=false;
+document.getElementById('title').textContent=g;
+}
+function reset(){
+document.getElementById('home').hidden=false;
+document.getElementById('tasks').hidden=true;
+document.getElementById('goal').value='';
+}
+document.querySelectorAll('input[type=checkbox]').forEach(c=>{
+c.addEventListener('change',()=>{
+let n=document.querySelectorAll('input[type=checkbox]:checked').length;
+document.getElementById('progress').textContent=n+' défi terminé sur 3';
+});
+});
+</script>
+</body>
+</html>
